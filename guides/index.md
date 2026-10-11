@@ -9,6 +9,7 @@ Practical answers to problems our extensions and plugin solve. Each guide covers
 
 ## AI chats
 
+- [Free tool: convert your ChatGPT or Claude data export (conversations.json) to Markdown, Word or HTML](../tools/chatgpt-export-converter/)
 - [How to export a ChatGPT conversation to Markdown](export-chatgpt-conversation-markdown)
 - [How to save a ChatGPT conversation as a PDF](save-chatgpt-conversation-pdf)
 - [How to export a Claude conversation to Markdown, PDF or Obsidian](export-claude-conversation)

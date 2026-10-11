@@ -15,6 +15,10 @@ Small, private browser extensions that do one job well. Nothing you do is sent t
 
 **Tidyleaf Pro** unlocks the Pro features in every Tidyleaf extension for $24 a year or $3.99 a month: [get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf). Manage your subscription and license key in the [customer portal](https://polar.sh/data-gleaner/portal).
 
+## Free tool
+
+- **[ChatGPT and Claude export converter](tools/chatgpt-export-converter/)**: turn the official data export (`conversations.json` or the zip) into Markdown, Word or HTML. Runs in your browser; nothing is uploaded.
+
 ## Guides
 
 Practical answers to the problems these extensions solve, with the options that work without them too:
