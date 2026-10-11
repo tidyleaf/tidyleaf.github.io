@@ -1,0 +1,250 @@
+---
+layout: default
+title: "ChatGPT 對話紀錄匯出：conversations.json 轉 Markdown、Word、HTML（免費）"
+description: "ChatGPT 匯出資料的 conversations.json 看不懂？把 ChatGPT 或 Claude 的匯出 zip 拖進來，直接轉成 Markdown、Word、HTML，在瀏覽器內處理，不上傳。"
+lang: zh-TW
+---
+<style>
+  .dg-privacy { border: 2px solid #1a7f37; background: #dafbe1; color: #0f3d1c; border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+  .dg-privacy strong { font-size: 1.05rem; }
+  #drop { border: 2px dashed #8c959f; border-radius: 10px; padding: 2rem 1rem; text-align: center; margin: 1rem 0; cursor: pointer; }
+  #drop.over, #drop:focus { border-color: #0969da; background: #ddf4ff; outline: none; }
+  #drop p { margin: .3rem 0; }
+  .dg-btn, #results button { font: inherit; border: 1px solid #1f2328; background: #fff; color: #1f2328; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; margin: .2rem .2rem .2rem 0; }
+  .dg-btn.primary { background: #0969da; border-color: #0969da; color: #fff; }
+  #results button:disabled { opacity: .45; cursor: not-allowed; }
+  #results button.mini { padding: .1rem .45rem; font-size: .8rem; margin: 0 .2rem 0 0; }
+  #status { min-height: 1.5rem; margin: .5rem 0; }
+  #status.ok { color: #1a7f37; } #status.err { color: #cf222e; font-weight: 600; }
+  progress { width: 100%; }
+  #list { list-style: none; padding: 0; margin: .5rem 0; max-height: 28rem; overflow: auto; border: 1px solid #d0d7de; border-radius: 6px; }
+  #list li { display: flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-bottom: 1px solid #eaeef2; }
+  #list label { flex: 1; display: flex; gap: .6rem; align-items: baseline; min-width: 0; cursor: pointer; }
+  #list .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list .m { color: #656d76; font-size: .8rem; white-space: nowrap; }
+  #q { font: inherit; padding: .4rem .6rem; width: 100%; max-width: 24rem; box-sizing: border-box; border: 1px solid #8c959f; border-radius: 6px; }
+  .dg-note { color: #57606a; font-size: .9rem; }
+  @media (max-width: 600px) { #list .m { display: none; } }
+  @media (prefers-color-scheme: dark) {
+    .dg-privacy { background: #12261a; color: #b8f0c8; border-color: #3fb950; }
+    #drop.over, #drop:focus { background: #0d2238; }
+    .dg-btn, #results button { background: #161b22; color: #e6edf3; border-color: #8b949e; }
+    #list, #list li { border-color: #30363d; }
+  }
+</style>
+
+<p class="dg-note" lang="en">Other languages: <a href="/tools/chatgpt-export-converter/" hreflang="en">English</a> | <a href="/tools/chatgpt-export-converter/zh-tw.html" hreflang="zh-TW">繁體中文</a> | <a href="/tools/chatgpt-export-converter/ja.html" hreflang="ja">日本語</a></p>
+
+<h1>ChatGPT 匯出資料轉換器：conversations.json 轉 Markdown、Word、HTML</h1>
+
+<p>把你從 ChatGPT 或 Claude 申請到的「匯出資料」拖進來（整個 <code>.zip</code>，或裡面的 <code>conversations.json</code> 都可以），挑選對話後下載成 Markdown、Word（.docx）或 HTML 檔。免費，不用註冊。</p>
+
+<div class="dg-privacy" role="note">
+  <strong>你的對話不會離開這個頁面。</strong>轉換在你自己電腦的瀏覽器裡執行，沒有伺服器，也沒有上傳：本站只是靜態檔案，你拖進來的檔案不會傳到任何地方。頁面和它自己的程式載入後就不再發出任何請求，頁面開啟後關掉 Wi-Fi 也能照常使用。
+</div>
+
+<div id="drop" tabindex="0" role="button" aria-label="選擇或拖放你的匯出檔案">
+  <p><strong>把 ChatGPT 或 Claude 的匯出檔拖到這裡</strong></p>
+  <p>conversations.json 或匯出的 .zip，支援數 GB 的大檔</p>
+  <p><label class="dg-btn primary" for="picker">選擇檔案</label>
+  <input id="picker" type="file" accept=".json,.zip,application/json,application/zip" style="position:absolute;left:-9999px"></p>
+</div>
+
+<progress id="prog" hidden value="0" max="1"></progress>
+<div id="status" role="status" aria-live="polite"></div>
+
+<div id="results" hidden>
+  <p><label for="q"><strong>搜尋</strong>標題與訊息內容</label><br><input id="q" type="search" autocomplete="off" placeholder="例如：發票、python、旅行"></p>
+  <p><span id="count"></span> - <span id="sel"></span>
+    <button type="button" id="all">全選目前顯示的</button><button type="button" id="none">清除選取</button></p>
+  <ul id="list"></ul>
+  <p><button type="button" id="more" hidden>顯示更多</button></p>
+  <p><strong>下載已選取的對話：</strong><br>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="md" disabled>.md 檔案（zip）</button>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="docx" disabled>.docx 檔案（zip）</button>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="html" disabled>.html 檔案（zip）</button>
+    <button type="button" data-act="comb" data-kind="combined" disabled>合併成一個 .md</button></p>
+  <p class="dg-note">每一列也有單獨下載這段對話的 .md、.docx、.html 按鈕。</p>
+</div>
+
+<h2>怎麼取得匯出資料</h2>
+<ul>
+  <li><strong>ChatGPT：</strong>設定 →「資料控管」→「匯出資料」。OpenAI 會寄信給你，內含 zip 下載連結，連結約 24 小時後失效；OpenAI 說明頁表示匯出最久可能要 7 天才會寄到。zip 裡有 <code>conversations.json</code>（或多個 <code>conversations-000.json</code>）和 <code>chat.html</code>。ChatGPT Business、Enterprise 的工作區帳號沒有自助匯出。</li>
+  <li><strong>Claude：</strong>設定 →「隱私」→「Export data」。Anthropic 會把連結寄到帳號信箱，約 24 小時內有效，zip 內有 <code>conversations.json</code>、<code>projects.json</code> 和 <code>users.json</code>。手機 App 不能發起匯出。</li>
+</ul>
+
+<h2>轉換後會得到什麼</h2>
+<ul>
+  <li>每段對話一個檔案，檔名是「日期 標題.md」（或 .docx、.html），也可以合併成單一個 Markdown 檔。</li>
+  <li>程式碼區塊保留語言標記，表格和清單照舊，ChatGPT 的引用標記會被移除。</li>
+  <li>你編輯過的訊息或重新生成的回覆，只輸出畫面上最後呈現的那一版，不會混入被捨棄的分支。</li>
+  <li>匯出檔不含圖片與附件的內容，所以會以 <code>[Image attachment]</code> 或 <code>[Attachment: 檔名]</code> 的佔位文字出現。輸出檔裡的標題 User／Assistant 維持英文。</li>
+</ul>
+
+<h2>常見問題</h2>
+
+<h3>我的資料會被上傳嗎？</h3>
+<p>不會。檔案由本頁在你瀏覽器背景執行緒中的程式讀取。打開瀏覽器的 Network（網路）分頁，拖入檔案後，你會看到沒有任何帶著你資料的請求。頁面以純靜態檔案放在 GitHub Pages，我們沒有伺服器可以接收資料。GitHub 只會看到一次一般的網頁瀏覽，和任何網站一樣。</p>
+
+<h3>檔案很大也能處理嗎？</h3>
+<p>可以。它以串流方式一次讀一段對話，所以 100 MB 以上的 <code>conversations.json</code> 不會讓頁面卡住；我們測過 110 MB、12.5 萬則訊息的檔案。上限是你電腦的記憶體：轉換後的對話存在記憶體中，一次 zip 下載上限約 800 MB，特別大的匯出請分批下載。ChatGPT zip 裡的照片和語音完全不會被讀取。</p>
+
+<h3>哪些內容不會出現在輸出裡？</h3>
+<p>隱藏的系統訊息、網頁搜尋結果、工具輸出和推理摘要會被略過，因為它們不是畫面上看到的對話。圖片和檔案只有佔位文字。語音與 canvas 的細節可能不完整。如果你在 App 看得到、輸出卻缺少，可能是匯出格式變了。</p>
+
+<h3>OpenAI 或 Anthropic 改格式怎麼辦？</h3>
+<p>兩家公司都沒有公開這些檔案的正式規格，我們是依據真實匯出檔和社群整理的格式撰寫，格式變動時可能需要更新。遇到無法辨識的檔案，頁面會明確告訴你，而不是輸出空白檔案。</p>
+
+<h3>支援 Gemini 或其他 AI 嗎？</h3>
+<p>這裡只支援 ChatGPT 和 Claude 的匯出檔。Gemini 的資料來自 Google Takeout，格式不同。</p>
+
+<h3>這是誰做的？</h3>
+<p>Tidyleaf，一個專做注重隱私的瀏覽器擴充功能的小型團隊。此工具免費，也與 OpenAI、Anthropic 無關，沒有經過他們製作、背書或審核。「ChatGPT」和「Claude」只用來說明支援哪些匯出檔。</p>
+
+<h2>只想存現在這一段對話？</h2>
+<p class="dg-note">資料匯出要等信件，而且一次給你全部對話。想存目前開著的這一段，可以用我們的免費 Chrome 擴充功能，它會在 ChatGPT、Claude 和 Gemini 加上匯出按鈕：<a href="https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip?utm_source=tidyleaf-site&amp;utm_medium=tool&amp;utm_campaign=converter">Tidyleaf AI Chat Exporter</a>（揭露：這是我們的產品；一次匯出全部對話是付費 Pro 功能，本轉換器則免費）。比較請看<a href="https://tidyleaf.github.io/ai-chat-exporter">擴充功能介紹</a>。</p>
+
+<p class="dg-note">想了解 conversations.json 裡面長什麼樣子？見英文指南：<a href="/guides/read-chatgpt-claude-conversations-json.html" hreflang="en">How to read conversations.json</a>。中文版匯出教學請看<a href="/guides/chatgpt-export-conversation-zh-tw.html">ChatGPT 對話匯出：存成 Markdown、PDF 的四種方法</a>。</p>
+
+<script>window.TIDYLEAF_I18N = {
+  "reading": "正在讀取 {0}／{1}，目前已找到 {2} 段對話",
+  "found": "找到 {0} 段對話",
+  "foundAnd": "和",
+  "skipped": "（略過 {0} 筆格式未知的項目）",
+  "nothingUploaded": "。沒有任何資料被上傳。",
+  "building": "正在產生檔案：{0}／{1}",
+  "downloaded": "已下載 {0}（{1}）。",
+  "noWorker": "此瀏覽器無法啟動轉換器。請改用最新版的 Chrome、Edge、Firefox 或 Safari。",
+  "noWorkerAtAll": "此瀏覽器無法執行轉換器（不支援 Web Worker）。",
+  "readingFile": "正在你的瀏覽器中讀取 {0}（{1}）……",
+  "buildingShort": "產生中……",
+  "claude": "Claude",
+  "chatgpt": "ChatGPT",
+  "msgs": "則訊息",
+  "selectLabel": "選取 {0}",
+  "downloadAs": "將 {0} 下載為 .{1}",
+  "counts": "{1} 段對話中顯示 {0} 段",
+  "selected": "已選取 {0} 段",
+  "errors": [
+    [
+      "The file ends in the middle",
+      "檔案在對話中途中斷（檔案不完整，或不是 JSON）。"
+    ],
+    [
+      "This is not a zip file",
+      "這不是 zip 檔。"
+    ],
+    [
+      "Unreadable zip64",
+      "無法讀取此 zip64 檔案的目錄。"
+    ],
+    [
+      "The zip is password protected",
+      "此 zip 有密碼保護。請先解壓縮，再拖入 conversations.json。"
+    ],
+    [
+      "Unsupported zip compression",
+      "不支援此 zip 的壓縮方式。"
+    ],
+    [
+      "This browser cannot unzip",
+      "此瀏覽器無法解壓縮。請先解壓縮匯出檔，再拖入 conversations.json。"
+    ],
+    [
+      "No conversations.json inside",
+      "此 zip 裡找不到 conversations.json。這是 ChatGPT 或 Claude 的資料匯出檔嗎？"
+    ],
+    [
+      "Format not recognised",
+      "無法辨識格式：沒有任何一筆看起來像 ChatGPT 或 Claude 的對話。"
+    ],
+    [
+      "No conversations found",
+      "此檔案中找不到對話。"
+    ],
+    [
+      "The selection is larger",
+      "選取的內容超過瀏覽器能在一個 zip 中容納的大小。請少選一些對話，分批下載。"
+    ]
+  ]
+};</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tidyleaf ChatGPT 與 Claude 匯出資料轉換器",
+  "url": "https://tidyleaf.github.io/tools/chatgpt-export-converter/zh-tw.html",
+  "inLanguage": "zh-TW",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript and Web Workers",
+  "description": "ChatGPT 匯出資料的 conversations.json 看不懂？把 ChatGPT 或 Claude 的匯出 zip 拖進來，直接轉成 Markdown、Word、HTML，在瀏覽器內處理，不上傳。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tidyleaf",
+    "url": "https://tidyleaf.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "我的資料會被上傳嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。檔案由本頁在你瀏覽器背景執行緒中的程式讀取。打開瀏覽器的 Network（網路）分頁，拖入檔案後，你會看到沒有任何帶著你資料的請求。頁面以純靜態檔案放在 GitHub Pages，我們沒有伺服器可以接收資料。GitHub 只會看到一次一般的網頁瀏覽，和任何網站一樣。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "檔案很大也能處理嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。它以串流方式一次讀一段對話，所以 100 MB 以上的 conversations.json 不會讓頁面卡住；我們測過 110 MB、12.5 萬則訊息的檔案。上限是你電腦的記憶體：轉換後的對話存在記憶體中，一次 zip 下載上限約 800 MB，特別大的匯出請分批下載。ChatGPT zip 裡的照片和語音完全不會被讀取。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "哪些內容不會出現在輸出裡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "隱藏的系統訊息、網頁搜尋結果、工具輸出和推理摘要會被略過，因為它們不是畫面上看到的對話。圖片和檔案只有佔位文字。語音與 canvas 的細節可能不完整。如果你在 App 看得到、輸出卻缺少，可能是匯出格式變了。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenAI 或 Anthropic 改格式怎麼辦？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "兩家公司都沒有公開這些檔案的正式規格，我們是依據真實匯出檔和社群整理的格式撰寫，格式變動時可能需要更新。遇到無法辨識的檔案，頁面會明確告訴你，而不是輸出空白檔案。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支援 Gemini 或其他 AI 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "這裡只支援 ChatGPT 和 Claude 的匯出檔。Gemini 的資料來自 Google Takeout，格式不同。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "這是誰做的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidyleaf，一個專做注重隱私的瀏覽器擴充功能的小型團隊。此工具免費，也與 OpenAI、Anthropic 無關，沒有經過他們製作、背書或審核。「ChatGPT」和「Claude」只用來說明支援哪些匯出檔。"
+      }
+    }
+  ]
+}
+</script>
+<script src="app.js" defer></script>

@@ -1,0 +1,250 @@
+---
+layout: default
+title: "ChatGPTのエクスポートデータ（conversations.json）をMarkdown・Word・HTMLに変換【無料】"
+description: "ChatGPTやClaudeのエクスポートで届くconversations.jsonの見方に迷ったら。zipをドロップするだけでMarkdown・Word・HTMLに変換。ブラウザ内で処理しアップロードなし。"
+lang: ja
+---
+<style>
+  .dg-privacy { border: 2px solid #1a7f37; background: #dafbe1; color: #0f3d1c; border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+  .dg-privacy strong { font-size: 1.05rem; }
+  #drop { border: 2px dashed #8c959f; border-radius: 10px; padding: 2rem 1rem; text-align: center; margin: 1rem 0; cursor: pointer; }
+  #drop.over, #drop:focus { border-color: #0969da; background: #ddf4ff; outline: none; }
+  #drop p { margin: .3rem 0; }
+  .dg-btn, #results button { font: inherit; border: 1px solid #1f2328; background: #fff; color: #1f2328; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; margin: .2rem .2rem .2rem 0; }
+  .dg-btn.primary { background: #0969da; border-color: #0969da; color: #fff; }
+  #results button:disabled { opacity: .45; cursor: not-allowed; }
+  #results button.mini { padding: .1rem .45rem; font-size: .8rem; margin: 0 .2rem 0 0; }
+  #status { min-height: 1.5rem; margin: .5rem 0; }
+  #status.ok { color: #1a7f37; } #status.err { color: #cf222e; font-weight: 600; }
+  progress { width: 100%; }
+  #list { list-style: none; padding: 0; margin: .5rem 0; max-height: 28rem; overflow: auto; border: 1px solid #d0d7de; border-radius: 6px; }
+  #list li { display: flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-bottom: 1px solid #eaeef2; }
+  #list label { flex: 1; display: flex; gap: .6rem; align-items: baseline; min-width: 0; cursor: pointer; }
+  #list .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list .m { color: #656d76; font-size: .8rem; white-space: nowrap; }
+  #q { font: inherit; padding: .4rem .6rem; width: 100%; max-width: 24rem; box-sizing: border-box; border: 1px solid #8c959f; border-radius: 6px; }
+  .dg-note { color: #57606a; font-size: .9rem; }
+  @media (max-width: 600px) { #list .m { display: none; } }
+  @media (prefers-color-scheme: dark) {
+    .dg-privacy { background: #12261a; color: #b8f0c8; border-color: #3fb950; }
+    #drop.over, #drop:focus { background: #0d2238; }
+    .dg-btn, #results button { background: #161b22; color: #e6edf3; border-color: #8b949e; }
+    #list, #list li { border-color: #30363d; }
+  }
+</style>
+
+<p class="dg-note" lang="en">Other languages: <a href="/tools/chatgpt-export-converter/" hreflang="en">English</a> | <a href="/tools/chatgpt-export-converter/zh-tw.html" hreflang="zh-TW">繁體中文</a> | <a href="/tools/chatgpt-export-converter/ja.html" hreflang="ja">日本語</a></p>
+
+<h1>ChatGPTのエクスポートデータ（conversations.json）をMarkdown・Word・HTMLに変換</h1>
+
+<p>ChatGPTまたはClaudeからエクスポートしたデータ（<code>.zip</code>のまま、または中の<code>conversations.json</code>）をドロップしてください。会話を選んで、Markdown、Word（.docx）、HTMLのファイルとしてダウンロードできます。無料で、登録は不要です。</p>
+
+<div class="dg-privacy" role="note">
+  <strong>会話データはこのページの外に出ません。</strong>変換はお使いのパソコンのブラウザ内で行います。サーバーもアップロードもありません。このサイトは静的ファイルだけで、ドロップしたファイルはどこにも送信されません。ページと付属のスクリプトを読み込んだあとは通信を行わないので、ページを開いてからWi-Fiを切っても動作します。
+</div>
+
+<div id="drop" tabindex="0" role="button" aria-label="エクスポートファイルを選択またはドロップ">
+  <p><strong>ChatGPTまたはClaudeのエクスポートファイルをここにドロップ</strong></p>
+  <p>conversations.json またはエクスポートの .zip（数GBまで対応）</p>
+  <p><label class="dg-btn primary" for="picker">ファイルを選ぶ</label>
+  <input id="picker" type="file" accept=".json,.zip,application/json,application/zip" style="position:absolute;left:-9999px"></p>
+</div>
+
+<progress id="prog" hidden value="0" max="1"></progress>
+<div id="status" role="status" aria-live="polite"></div>
+
+<div id="results" hidden>
+  <p><label for="q"><strong>検索</strong>（タイトルとメッセージ本文）</label><br><input id="q" type="search" autocomplete="off" placeholder="例：請求書、python、旅行"></p>
+  <p><span id="count"></span> - <span id="sel"></span>
+    <button type="button" id="all">表示中をすべて選択</button><button type="button" id="none">選択を解除</button></p>
+  <ul id="list"></ul>
+  <p><button type="button" id="more" hidden>さらに表示</button></p>
+  <p><strong>選択した会話をダウンロード：</strong><br>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="md" disabled>.mdファイル（zip）</button>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="docx" disabled>.docxファイル（zip）</button>
+    <button type="button" data-act="zip" data-kind="zip" data-fmt="html" disabled>.htmlファイル（zip）</button>
+    <button type="button" data-act="comb" data-kind="combined" disabled>1つの.mdにまとめる</button></p>
+  <p class="dg-note">各行には、その会話だけをダウンロードする .md、.docx、.html のボタンもあります。</p>
+</div>
+
+<h2>エクスポートデータの入手方法</h2>
+<ul>
+  <li><strong>ChatGPT：</strong>設定 →「データコントロール」→「データをエクスポートする」。OpenAIからzipのダウンロードリンクがメールで届き、リンクは受信から24時間で失効します。OpenAIのヘルプによると、届くまでに最大7日かかることがあります。zipには <code>conversations.json</code>（または複数の <code>conversations-000.json</code>）と <code>chat.html</code> が入っています。ChatGPT BusinessやEnterpriseのワークスペースでは、自分でのエクスポートはできません。</li>
+  <li><strong>Claude：</strong>設定 →「プライバシー」→「Export data」。Anthropicがアカウントのメールアドレスにリンクを送り、リンクは約24時間有効です。zipには <code>conversations.json</code>、<code>projects.json</code>、<code>users.json</code> が入っています。iOS・Androidアプリからはエクスポートを開始できません。</li>
+</ul>
+
+<h2>変換するとどうなるか</h2>
+<ul>
+  <li>会話ごとに「日付 タイトル.md」（または .docx、.html）のファイルができます。1つのMarkdownにまとめることもできます。</li>
+  <li>コードブロックは言語指定つきで残り、表や箇条書きもそのままです。ChatGPTの引用マーカーは取り除きます。</li>
+  <li>メッセージを編集したり回答を再生成したりした場合は、画面に表示されていた最終版だけを出力し、破棄された分岐は含めません。</li>
+  <li>エクスポートには画像や添付ファイルの中身が含まれないため、<code>[Image attachment]</code> や <code>[Attachment: ファイル名]</code> という代わりの表記になります。出力ファイル内の見出し User／Assistant は英語のままです。</li>
+</ul>
+
+<h2>よくある質問</h2>
+
+<h3>データはどこかにアップロードされますか？</h3>
+<p>いいえ。ファイルは、お使いのブラウザのバックグラウンドで動くこのページのスクリプトが読み込みます。ブラウザの開発者ツールで「ネットワーク」タブを開いてファイルをドロップしても、データを含む通信は見当たりません。ページはGitHub Pagesの静的ファイルで、受け取るサーバーは当方にありません。GitHubには、他のサイトと同じように通常のページ閲覧として記録されます。</p>
+
+<h3>とても大きなエクスポートでも処理できますか？</h3>
+<p>はい。ファイルをストリームで1会話ずつ読み込むので、100MB以上の <code>conversations.json</code> でもページが固まりません。110MB・12.5万メッセージのファイルで確認しました。上限はパソコンのメモリです。変換後の会話はメモリ上に置かれ、1回のzipダウンロードは約800MBまでなので、非常に大きなエクスポートは何回かに分けてください。ChatGPTのzipに入っている写真や音声は読み込みません。</p>
+
+<h3>出力に含まれない内容は？</h3>
+<p>非表示のシステムメッセージ、ウェブ検索の結果、ツールの出力、推論の要約は、画面上の会話ではないため省略します。画像とファイルは代わりの表記だけです。音声やキャンバスの詳細は一部欠けることがあります。アプリで見えていた内容が出力にない場合は、エクスポート形式が変わった可能性があります。</p>
+
+<h3>OpenAIやAnthropicが形式を変えたらどうなりますか？</h3>
+<p>どちらの会社もこれらのファイルの正式な仕様を公開していません。実際のエクスポートとコミュニティの解説をもとに作っているため、形式が変わると更新が必要になることがあります。認識できないファイルの場合は、空のファイルを出すのではなく、その旨を表示します。</p>
+
+<h3>Geminiなど他のAIにも対応していますか？</h3>
+<p>ここで対応しているのはChatGPTとClaudeのエクスポートだけです。GeminiのデータはGoogleデータエクスポート（Takeout）で取得でき、形式が異なります。</p>
+
+<h3>誰が作っていますか？</h3>
+<p>プライバシー重視のブラウザ拡張機能を作る小さなメーカー、Tidyleafです。このツールは無料で、OpenAIおよびAnthropicとは無関係で、両社が作成・推奨・審査したものではありません。「ChatGPT」「Claude」は対応するエクスポートを示すためだけに使っています。</p>
+
+<h2>今開いている1つの会話だけ保存したいとき</h2>
+<p class="dg-note">データのエクスポートはメールが届くまで待つ必要があり、全会話がまとめて届きます。開いている会話だけを保存するなら、ChatGPT、Claude、Geminiにエクスポートボタンを追加する無料のChrome拡張機能が便利です：<a href="https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip?utm_source=tidyleaf-site&amp;utm_medium=tool&amp;utm_campaign=converter">Tidyleaf AI Chat Exporter</a>（開示：当社の製品です。全会話の一括エクスポートは有料のPro機能で、この変換ツールは無料です）。比較は<a href="https://tidyleaf.github.io/ai-chat-exporter">拡張機能の紹介</a>をご覧ください。</p>
+
+<p class="dg-note">conversations.json の中身の構造を知りたい方は、英語のガイド<a href="/guides/read-chatgpt-claude-conversations-json.html" hreflang="en">How to read conversations.json</a>をご覧ください。</p>
+
+<script>window.TIDYLEAF_I18N = {
+  "reading": "{0}／{1} を読み込み中。これまでに {2} 件の会話を検出",
+  "found": "{0} の会話を検出しました",
+  "foundAnd": "と",
+  "skipped": "（形式不明のため {0} 件を除外）",
+  "nothingUploaded": "。データはアップロードされていません。",
+  "building": "ファイルを作成中：{0}／{1}",
+  "downloaded": "{0}（{1}）をダウンロードしました。",
+  "noWorker": "このブラウザでは変換ツールを起動できません。最新のChrome、Edge、Firefox、Safariをお試しください。",
+  "noWorkerAtAll": "このブラウザでは変換ツールを実行できません（Web Worker非対応）。",
+  "readingFile": "ブラウザ内で {0}（{1}）を読み込み中……",
+  "buildingShort": "作成中……",
+  "claude": "Claude",
+  "chatgpt": "ChatGPT",
+  "msgs": "件のメッセージ",
+  "selectLabel": "{0} を選択",
+  "downloadAs": "{0} を .{1} でダウンロード",
+  "counts": "{1} 件中 {0} 件の会話を表示",
+  "selected": "{0} 件を選択中",
+  "errors": [
+    [
+      "The file ends in the middle",
+      "会話の途中でファイルが終わっています（ファイルが不完全か、JSONではありません）。"
+    ],
+    [
+      "This is not a zip file",
+      "zipファイルではありません。"
+    ],
+    [
+      "Unreadable zip64",
+      "このzip64ファイルのディレクトリを読み取れません。"
+    ],
+    [
+      "The zip is password protected",
+      "このzipはパスワードで保護されています。先に解凍して、conversations.json をドロップしてください。"
+    ],
+    [
+      "Unsupported zip compression",
+      "このzipの圧縮方式には対応していません。"
+    ],
+    [
+      "This browser cannot unzip",
+      "このブラウザではzipを解凍できません。エクスポートを解凍して、conversations.json をドロップしてください。"
+    ],
+    [
+      "No conversations.json inside",
+      "このzipに conversations.json がありません。ChatGPTまたはClaudeのデータエクスポートですか？"
+    ],
+    [
+      "Format not recognised",
+      "形式を認識できません：ChatGPTまたはClaudeの会話に見えるものがありませんでした。"
+    ],
+    [
+      "No conversations found",
+      "このファイルに会話が見つかりません。"
+    ],
+    [
+      "The selection is larger",
+      "選択した内容が、ブラウザで1つのzipに収められる大きさを超えています。選択を減らして、分けてダウンロードしてください。"
+    ]
+  ]
+};</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tidyleaf ChatGPT・Claudeエクスポート変換ツール",
+  "url": "https://tidyleaf.github.io/tools/chatgpt-export-converter/ja.html",
+  "inLanguage": "ja",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript and Web Workers",
+  "description": "ChatGPTやClaudeのエクスポートで届くconversations.jsonの見方に迷ったら。zipをドロップするだけでMarkdown・Word・HTMLに変換。ブラウザ内で処理しアップロードなし。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tidyleaf",
+    "url": "https://tidyleaf.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "データはどこかにアップロードされますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。ファイルは、お使いのブラウザのバックグラウンドで動くこのページのスクリプトが読み込みます。ブラウザの開発者ツールで「ネットワーク」タブを開いてファイルをドロップしても、データを含む通信は見当たりません。ページはGitHub Pagesの静的ファイルで、受け取るサーバーは当方にありません。GitHubには、他のサイトと同じように通常のページ閲覧として記録されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "とても大きなエクスポートでも処理できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。ファイルをストリームで1会話ずつ読み込むので、100MB以上の conversations.json でもページが固まりません。110MB・12.5万メッセージのファイルで確認しました。上限はパソコンのメモリです。変換後の会話はメモリ上に置かれ、1回のzipダウンロードは約800MBまでなので、非常に大きなエクスポートは何回かに分けてください。ChatGPTのzipに入っている写真や音声は読み込みません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "出力に含まれない内容は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "非表示のシステムメッセージ、ウェブ検索の結果、ツールの出力、推論の要約は、画面上の会話ではないため省略します。画像とファイルは代わりの表記だけです。音声やキャンバスの詳細は一部欠けることがあります。アプリで見えていた内容が出力にない場合は、エクスポート形式が変わった可能性があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenAIやAnthropicが形式を変えたらどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どちらの会社もこれらのファイルの正式な仕様を公開していません。実際のエクスポートとコミュニティの解説をもとに作っているため、形式が変わると更新が必要になることがあります。認識できないファイルの場合は、空のファイルを出すのではなく、その旨を表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Geminiなど他のAIにも対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ここで対応しているのはChatGPTとClaudeのエクスポートだけです。GeminiのデータはGoogleデータエクスポート（Takeout）で取得でき、形式が異なります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "誰が作っていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "プライバシー重視のブラウザ拡張機能を作る小さなメーカー、Tidyleafです。このツールは無料で、OpenAIおよびAnthropicとは無関係で、両社が作成・推奨・審査したものではありません。「ChatGPT」「Claude」は対応するエクスポートを示すためだけに使っています。"
+      }
+    }
+  ]
+}
+</script>
+<script src="app.js" defer></script>

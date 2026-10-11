@@ -2,6 +2,27 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  /* UI strings. Localized pages define window.TIDYLEAF_I18N before this script; any missing key falls back to English. */
+  var EN = {
+    reading: 'Reading {0} of {1} - {2} conversations so far',
+    found: 'Found {0} conversations',
+    foundAnd: ' and ',
+    skipped: ' ({0} entries skipped: not in a known format)',
+    nothingUploaded: '. Nothing was uploaded.',
+    building: 'Building files: {0} of {1}',
+    downloaded: 'Downloaded {0} ({1}).',
+    noWorker: 'The converter could not start in this browser. Try a current Chrome, Edge, Firefox or Safari.',
+    noWorkerAtAll: 'This browser cannot run the converter (no Web Workers).',
+    readingFile: 'Reading {0} ({1}) in your browser...',
+    buildingShort: 'Building...',
+    claude: 'Claude', chatgpt: 'ChatGPT', msgs: 'msgs',
+    selectLabel: 'Select {0}', downloadAs: 'Download {0} as .{1}',
+    counts: '{0} of {1} conversations', selected: '{0} selected',
+    errors: []   /* [[english message prefix, translation], ...] for messages that come from the worker */
+  };
+  var T = Object.assign({}, EN, window.TIDYLEAF_I18N || {});
+  function fmt(k) { var a = arguments, t = T[k]; return t.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+  function tr(msg) { for (var i = 0; i < T.errors.length; i++) if (msg.indexOf(T.errors[i][0]) === 0) return T.errors[i][1]; return msg; }
   var worker = null, fresh = false, items = [], byId = {}, selected = new Set(), visible = null, shown = 0, PAGE = 200, busy = false, pending = null, seq = 0, searchTimer = null;
 
   var drop = $('drop'), picker = $('picker'), status = $('status'), prog = $('prog'), results = $('results'), list = $('list');
@@ -20,25 +41,25 @@
         results.hidden = false; render(true);
       } else if (m.type === 'progress') {
         prog.hidden = false; prog.max = m.total; prog.value = m.done;
-        say('Reading ' + mb(m.done) + ' of ' + mb(m.total) + ' - ' + m.count.toLocaleString() + ' conversations so far');
+        say(fmt('reading', mb(m.done), mb(m.total), m.count.toLocaleString()));
       } else if (m.type === 'done') {
         prog.hidden = true;
         var s = m.stats, bits = [];
-        if (s.chatgpt) bits.push(s.chatgpt.toLocaleString() + ' ChatGPT');
-        if (s.claude) bits.push(s.claude.toLocaleString() + ' Claude');
-        say('Found ' + bits.join(' and ') + ' conversations' + (s.skipped ? ' (' + s.skipped + ' entries skipped: not in a known format)' : '') + '. Nothing was uploaded.', 'ok');
+        if (s.chatgpt) bits.push(s.chatgpt.toLocaleString() + ' ' + T.chatgpt);
+        if (s.claude) bits.push(s.claude.toLocaleString() + ' ' + T.claude);
+        say(fmt('found', bits.join(T.foundAnd)) + (s.skipped ? fmt('skipped', s.skipped) : '') + T.nothingUploaded, 'ok');
         busyOff();
       } else if (m.type === 'search') {
         if (m.seq === seq) { visible = m.ids; shown = 0; render(true); }
       } else if (m.type === 'exporting') {
-        say('Building files: ' + m.done + ' of ' + m.total);
+        say(fmt('building', m.done, m.total));
       } else if (m.type === 'file') {
-        save(m); say('Downloaded ' + m.name + ' (' + mb(m.bytes.length) + ').', 'ok'); busyOff();
+        save(m); say(fmt('downloaded', m.name, mb(m.bytes.length)), 'ok'); busyOff();
       } else if (m.type === 'error') {
-        prog.hidden = true; say(m.message, 'err'); busyOff();
+        prog.hidden = true; say(tr(m.message), 'err'); busyOff();
       }
     };
-    worker.onerror = function () { say('The converter could not start in this browser. Try a current Chrome, Edge, Firefox or Safari.', 'err'); busyOff(); };
+    worker.onerror = function () { say(T.noWorker, 'err'); busyOff(); };
   }
 
   function busyOff() {
@@ -52,7 +73,7 @@
     items = []; byId = {}; selected = new Set(); visible = null; shown = 0; list.textContent = '';
     results.hidden = true; $('q').value = '';
     busy = true; prog.hidden = false; prog.value = 0; prog.max = 1;
-    say('Reading ' + file.name + ' (' + mb(file.size) + ') in your browser...');
+    say(fmt('readingFile', file.name, mb(file.size)));
     if (!fresh) startWorker();
     fresh = false;
     worker.postMessage({ type: 'read', file: file });
@@ -71,16 +92,16 @@
       var lab = document.createElement('label');
       var cb = document.createElement('input');
       cb.type = 'checkbox'; cb.value = it.id; cb.checked = selected.has(it.id);
-      cb.setAttribute('aria-label', 'Select ' + it.title);
+      cb.setAttribute('aria-label', fmt('selectLabel', it.title));
       var t = document.createElement('span'); t.className = 't'; t.textContent = it.title;
       var meta = document.createElement('span'); meta.className = 'm';
-      meta.textContent = (it.site === 'claude' ? 'Claude' : 'ChatGPT') + (it.created ? ' - ' + it.created.slice(0, 10) : '') + ' - ' + it.n + ' msgs';
+      meta.textContent = (it.site === 'claude' ? T.claude : T.chatgpt) + (it.created ? ' - ' + it.created.slice(0, 10) : '') + ' - ' + it.n + ' ' + T.msgs;
       lab.appendChild(cb); lab.appendChild(t); lab.appendChild(meta);
       li.appendChild(lab);
       ['md', 'docx', 'html'].forEach(function (f) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'mini'; b.dataset.act = 'one'; b.dataset.fmt = f; b.dataset.id = it.id;
-        b.textContent = '.' + f; b.setAttribute('aria-label', 'Download ' + it.title + ' as .' + f);
+        b.textContent = '.' + f; b.setAttribute('aria-label', fmt('downloadAs', it.title, f));
         li.appendChild(b);
       });
       frag.appendChild(li);
@@ -88,13 +109,13 @@
     list.appendChild(frag);
     shown = end;
     $('more').hidden = shown >= all.length;
-    $('count').textContent = all.length.toLocaleString() + ' of ' + items.length.toLocaleString() + ' conversations';
+    $('count').textContent = fmt('counts', all.length.toLocaleString(), items.length.toLocaleString());
     updateCount();
   }
 
   function updateCount() {
     var n = selected.size;
-    $('sel').textContent = n.toLocaleString() + ' selected';
+    $('sel').textContent = fmt('selected', n.toLocaleString());
     document.querySelectorAll('button[data-kind]').forEach(function (b) { b.disabled = busy || !n; });
   }
 
@@ -102,7 +123,7 @@
     if (busy) return;
     busy = true;
     document.querySelectorAll('button[data-act]').forEach(function (b) { b.disabled = true; });
-    say('Building...');
+    say(T.buildingShort);
     worker.postMessage(msg);
   }
 
@@ -145,5 +166,5 @@
   drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker.click(); } });
   drop.addEventListener('click', function (e) { if (e.target === drop || e.target.tagName === 'P') picker.click(); });
   if (typeof Worker !== 'undefined') startWorker();
-  if (typeof Worker === 'undefined') say('This browser cannot run the converter (no Web Workers).', 'err');
+  if (typeof Worker === 'undefined') say(T.noWorkerAtAll, 'err');
 })();

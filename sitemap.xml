@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign alts = "/tools/chatgpt-export-converter/|/tools/chatgpt-export-converter/zh-tw.html|/tools/chatgpt-export-converter/ja.html" | split: "|" -%}
+{%- assign langs = "en|zh-TW|ja" | split: "|" -%}
+{%- for page in site.pages -%}
+{%- if page.sitemap == false -%}{%- continue -%}{%- endif -%}
+{%- unless page.path contains '.md' or page.path contains '.html' -%}{%- continue -%}{%- endunless -%}
+{%- if page.url contains '404' or page.url contains 'google2ee' -%}{%- continue -%}{%- endif -%}
+<url>
+<loc>{{ site.url }}{{ page.url | replace: '/index.html', '/' }}</loc>
+{%- if alts contains page.url %}
+{%- for a in alts %}
+<xhtml:link rel="alternate" hreflang="{{ langs[forloop.index0] }}" href="{{ site.url }}{{ a }}" />
+{%- endfor %}
+<xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ alts[0] }}" />
+{%- endif %}
+</url>
+{%- endfor %}
+</urlset>

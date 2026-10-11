@@ -15,10 +15,13 @@ Tidyleaf Pro is $24 a year or $3.99 a month, and one license key unlocks Pro in 
 ## Tools
 
 - [ChatGPT and Claude conversations.json to Markdown, Word and HTML](https://tidyleaf.github.io/tools/chatgpt-export-converter/): Free converter that runs entirely in your browser (no upload, no server). Drop the official ChatGPT or Claude data export (conversations.json or the zip, including 100 MB+ files) and download Markdown, DOCX or HTML, per conversation or as a zip. Independent of OpenAI and Anthropic.
+- [繁體中文: ChatGPT 匯出資料 conversations.json 轉 Markdown、Word、HTML](https://tidyleaf.github.io/tools/chatgpt-export-converter/zh-tw.html): Same converter, Traditional Chinese interface. Runs in the browser, no upload.
+- [日本語: ChatGPTのエクスポートデータ conversations.json を変換](https://tidyleaf.github.io/tools/chatgpt-export-converter/ja.html): Same converter, Japanese interface. Runs in the browser, no upload.
 
 ## Guides
 
 - [All guides](https://tidyleaf.github.io/guides/): Index of every guide.
+- [How to read conversations.json: ChatGPT and Claude data export explained](https://tidyleaf.github.io/guides/read-chatgpt-claude-conversations-json): How to request each export (steps from the official help pages), what is in the zip, the mapping tree and edited branches, and four ways to convert it.
 - [How to export a ChatGPT conversation to Markdown (or PDF, text, JSON)](https://tidyleaf.github.io/guides/export-chatgpt-conversation-markdown)
 - [How to save a ChatGPT conversation as a PDF](https://tidyleaf.github.io/guides/save-chatgpt-conversation-pdf)
 - [How to export a Claude conversation to Markdown, PDF or Obsidian](https://tidyleaf.github.io/guides/export-claude-conversation)
