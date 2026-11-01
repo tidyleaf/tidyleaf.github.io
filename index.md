@@ -1,6 +1,6 @@
 ---
 title: Tidyleaf - small, private browser extensions
-description: Tidyleaf makes private browser extensions that do one job well. Export AI chats, sort them into folders, watch YouTube and Netflix with dual subtitles, fill forms.
+description: Tidyleaf makes private browser extensions that do one job well. Export AI chats, sort them into folders, watch YouTube and Netflix with dual subtitles, fill forms, reload tabs on a timer.
 ---
 
 # Tidyleaf
@@ -12,6 +12,7 @@ Small, private browser extensions that do one job well. Nothing you do is sent t
 - **[Tidyleaf Dual Subtitles for YouTube](youtube-dual-subtitles)**: two subtitle languages at the same time, such as English and Chinese. [Add to Chrome, free](https://chromewebstore.google.com/detail/jgjjfglbomhmpeniendnfknpjdpgfmgf). [Privacy policy](dual-subtitles/privacy)
 - **[Tidyleaf Dual Subtitles for Netflix](netflix-dual-subtitles)**: two subtitle languages at once on Netflix, with pinyin and zhuyin. [Privacy policy](netflix-subtitles/privacy)
 - **[Tidyleaf Form Filler](form-filler-extension)**: fill web forms from your saved profiles, with no daily limit. [Privacy policy](form-filler/privacy)
+- **Tidyleaf Auto Refresh**: reload any number of tabs on a timer, with an optional alert when a text appears on the page. [Privacy policy](auto-refresh/privacy)
 
 **Tidyleaf Pro** unlocks the Pro features in every Tidyleaf extension for $24 a year or $3.99 a month: [get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf). Manage your subscription and license key in the [customer portal](https://polar.sh/data-gleaner/portal).
 
