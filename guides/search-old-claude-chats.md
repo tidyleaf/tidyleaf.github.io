@@ -94,7 +94,7 @@ Free:
 
 Your folders, pins and the message index stay in your browser. There is no server, no account and no analytics; the only request to another site is the Pro license key check with Polar. Details are in the [privacy policy](../chat-folders/privacy). It works on chatgpt.com and claude.ai; Gemini is not supported.
 
-**Tidyleaf Folders for ChatGPT and Claude is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Folders for ChatGPT and Claude is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->
 
 ## Which way should you use?

@@ -52,7 +52,7 @@ Before you pick one, check:
 {% raw %}- **Pro extras:** JSON backup and restore, CSV import (one row per profile with field names as columns, or rows of Profile, Field, Value), and smart values such as `{{date:+7d}}`, `{{random:red|green|blue}}` and `{{randint:1-100}}`.{% endraw %}
 - **Privacy:** it asks only for storage, the active tab and on-demand scripting, and runs only when you click or press the shortcut. Profiles stay in extension storage on your device and are not synced. It never saves or fills passwords, card numbers, card security codes or one-time codes. Details are in its [privacy policy](../form-filler/privacy) and on the [Form Filler page](../form-filler-extension).
 
-**Tidyleaf Form Filler is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Form Filler is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Form Filler once it is approved. -->
 
 ## Option 4: test data for QA

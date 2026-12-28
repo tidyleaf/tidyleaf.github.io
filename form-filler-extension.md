@@ -49,7 +49,7 @@ It never saves and never fills password fields, card numbers, card security code
 
 If you have a license key, paste it in the extension's Options.
 
-**Tidyleaf Form Filler is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Form Filler is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Form Filler once it is approved. -->
 
 ### How to use it
@@ -93,7 +93,7 @@ A profile-based filler fills fields it can match by label, so it handles the nam
 Yes, with Tidyleaf Pro, which allows unlimited profiles. See [how to autofill forms with multiple profiles](guides/autofill-forms-multiple-profiles) for the general approach in any browser.
 
 **Does it work in Edge or Firefox?**
-The same extension is being prepared for Microsoft Edge Add-ons and Firefox Add-ons as well as the Chrome Web Store. Until those listings are live, check [tidyleaf.github.io](https://tidyleaf.github.io) for where it is available.
+As of 28 December 2026 it is not listed on the Chrome Web Store, Microsoft Edge Add-ons or Firefox Add-ons, and no release is planned.
 
 Other Tidyleaf extensions: [AI Chat Exporter](ai-chat-exporter) for saving ChatGPT, Claude and Gemini chats, and [Folders for ChatGPT and Claude](chatgpt-claude-folders).
 
@@ -143,7 +143,7 @@ Other Tidyleaf extensions: [AI Chat Exporter](ai-chat-exporter) for saving ChatG
         "name": "Does it work in Edge or Firefox?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The same extension is being prepared for Microsoft Edge Add-ons and Firefox Add-ons as well as the Chrome Web Store. Until those listings are live, check tidyleaf.github.io for where it is available."
+          "text": "As of 28 December 2026 it is not listed on the Chrome Web Store, Microsoft Edge Add-ons or Firefox Add-ons, and no release is planned."
         }
       }
     ]

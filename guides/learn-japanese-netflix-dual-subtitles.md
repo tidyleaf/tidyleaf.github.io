@@ -65,7 +65,7 @@ For this routine, the free tier is enough:
 
 **Tidyleaf Pro** (not on sale at the moment) adds SRT download of the subtitles, saving a clicked word with its sentence and the moment in the episode, and a saved-words page with CSV export for Anki. One Pro key works in every Tidyleaf extension. The free features stay free, with no trial timer.
 
-It works only in Chrome on www.netflix.com, not in the Netflix apps. **Tidyleaf Dual Subtitles for Netflix is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io). Full details are on the [extension page](../netflix-dual-subtitles), and what it sends where is in the [privacy policy](../netflix-subtitles/privacy).
+It works only in Chrome on www.netflix.com, not in the Netflix apps. **Tidyleaf Dual Subtitles for Netflix is not on the Chrome Web Store.** As of 28 December 2026 no release is planned. Full details are on the [extension page](../netflix-dual-subtitles), and what it sends where is in the [privacy policy](../netflix-subtitles/privacy).
 
 ## Limits to expect
 

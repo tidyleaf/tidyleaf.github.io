@@ -53,7 +53,7 @@ One license key unlocks Pro in every Tidyleaf extension. Everything in the free 
 
 ### Where it works
 
-YouTube in the browser (www.youtube.com), on Chrome. The Edge and Firefox versions are built and not yet listed. It does not work in the YouTube mobile apps, because phone apps cannot run browser extensions.
+YouTube in the browser (www.youtube.com), on Chrome. It is not listed in the Edge or Firefox stores. It does not work in the YouTube mobile apps, because phone apps cannot run browser extensions.
 
 ### Privacy, in plain words
 
@@ -89,7 +89,7 @@ Pick a broader tool if you watch on many sites. Pick ours if you mainly watch Yo
 Yes. Tidyleaf Dual Subtitles shows two lines, in every language listed above, with pinyin or zhuyin, free with no time limit. Language Reactor and Immersive Translate also have free tiers.
 
 **Is there a YouTube dual subtitles extension for Firefox or Edge?**
-Ours is on the Chrome Web Store and not yet listed in the Firefox or Edge stores. Edge installs Chrome Web Store extensions, so it works in Edge too.
+Ours is on the Chrome Web Store and not listed in the Firefox or Edge stores. Edge installs Chrome Web Store extensions, so it works in Edge too.
 
 **Can I get dual subtitles on the YouTube app on my phone or iPhone?**
 Not with an extension: the YouTube apps on iOS and Android do not run browser extensions. On a phone, YouTube's own auto-translate gives you one translated line.
@@ -122,7 +122,7 @@ Yes. That is the case this extension was built for; see the step-by-step [guide 
         "name": "Is there a YouTube dual subtitles extension for Firefox or Edge?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ours is on the Chrome Web Store and not yet listed in the Firefox or Edge stores. Edge installs Chrome Web Store extensions, so it works in Edge too."
+          "text": "Ours is on the Chrome Web Store and not listed in the Firefox or Edge stores. Edge installs Chrome Web Store extensions, so it works in Edge too."
         }
       },
       {

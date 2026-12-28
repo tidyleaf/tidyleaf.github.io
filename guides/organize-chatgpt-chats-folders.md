@@ -69,7 +69,7 @@ Your folders and pins are saved in your browser only. The chat list comes from C
 
 **Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds unlimited folders, **search inside messages** (find a chat by anything said in it, with the matching line shown; the index is built and kept on your device) and **export of a folder** to a zip of Markdown files. Gemini is not supported.
 
-**Tidyleaf Folders for ChatGPT and Claude is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Folders for ChatGPT and Claude is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->
 
 More detail is on the [Tidyleaf Folders page](../chatgpt-claude-folders).

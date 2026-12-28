@@ -75,7 +75,7 @@ It never saves or fills password fields, card numbers, card security codes or on
 
 **Tidyleaf Pro** is not on sale at the moment. One key works in every Tidyleaf extension. It adds unlimited profiles and site rules, JSON backup and restore, and CSV import.
 
-Honest limits: it fills only what it can match, so a question unique to one form still needs you, and you should always read a form before you submit it. It runs on a page only when you click the button, use the popup or press the shortcut, so it does not fill anything in the background. And **the Chrome Web Store listing is pending review**, so until it is approved, check [the Tidyleaf site](https://tidyleaf.github.io) for where to get it. Permissions, privacy and setup are covered on the [Tidyleaf Form Filler page](../form-filler-extension).
+Honest limits: it fills only what it can match, so a question unique to one form still needs you, and you should always read a form before you submit it. It runs on a page only when you click the button, use the popup or press the shortcut, so it does not fill anything in the background. And **it is not on the Chrome Web Store**: as of 28 December 2026 no release is planned. Permissions, privacy and setup are covered on the [Tidyleaf Form Filler page](../form-filler-extension).
 
 ## FAQ
 
@@ -92,7 +92,7 @@ Possibly; Google does not list it as a cause, but two tools reacting to the same
 Chrome fills from saved info such as addresses, payments and contact details. A custom question has no saved equivalent, so there is nothing for Chrome to offer. A form filler with custom fields, or one that saves your answers for a site, can fill it.
 
 **Is Tidyleaf Form Filler on the Chrome Web Store yet?**
-Not yet. The listing is pending review. Until it is approved, check tidyleaf.github.io for where to get it. The free version has no daily limit and includes 1 profile and 3 site rules.
+No. As of 28 December 2026 it is not on the Chrome Web Store, and no release is planned.
 
 ## Related guides
 
@@ -144,7 +144,7 @@ Not yet. The listing is pending review. Until it is approved, check tidyleaf.git
       "name": "Is Tidyleaf Form Filler on the Chrome Web Store yet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. The listing is pending review. Until it is approved, check tidyleaf.github.io for where to get it. The free version has no daily limit and includes 1 profile and 3 site rules."
+        "text": "No. As of 28 December 2026 it is not on the Chrome Web Store, and no release is planned."
       }
     }
   ]

@@ -60,7 +60,7 @@ We built **Tidyleaf PHP Compatibility Checker** to fill that gap. Disclosure: Ti
 
 How we tested it: on a WordPress 7.1 site running PHP 8.4, we scanned two abandoned plugins with known PHP 8 breakage, two maintained clean plugins, WooCommerce (3,664 PHP files) and Plugin Check. The files it flagged as unparseable on PHP 8 were exactly the files that PHP 8.4's own `php -l` rejects, no more and no fewer, and the clean plugins came back with zero findings.
 
-**Tidyleaf PHP Compatibility Checker is in review for the WordPress.org plugin directory.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf PHP Compatibility Checker** is in the [WordPress.org plugin directory](https://wordpress.org/plugins/tidyleaf-upgrade-scanner/). As of 28 December 2026 its newest version checks PHP 7.4 to 8.4.
 <!-- TODO(store-link): replace the line above with https://wordpress.org/plugins/tidyleaf-php-compatibility-checker/ once the plugin is approved. -->
 
 ## Reading the results

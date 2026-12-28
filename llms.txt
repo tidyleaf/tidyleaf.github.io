@@ -1,6 +1,6 @@
 # Tidyleaf
 
-> Tidyleaf makes small, privacy-first Chrome extensions that do one job well: no account, no tracking, and no user data collected. Each extension has a free tier and an optional Tidyleaf Pro upgrade. They run in desktop Chrome. AI Chat Exporter and Dual Subtitles for YouTube are live on the Chrome Web Store; the other three are submitted and pending review, and each landing page will link its listing once approved. Firefox and Edge versions are planned.
+> Tidyleaf makes small, privacy-first Chrome extensions that do one job well: no account, no tracking, and no user data collected. Each extension has a free tier and an optional Tidyleaf Pro upgrade. They run in desktop Chrome. AI Chat Exporter and Dual Subtitles for YouTube are live on the Chrome Web Store; the others are not listed in any store. As of 28 December 2026 no new release is planned.
 
 Tidyleaf Pro is not on sale at the moment. One license key unlocks Pro in every Tidyleaf extension. The free features stay free.
 

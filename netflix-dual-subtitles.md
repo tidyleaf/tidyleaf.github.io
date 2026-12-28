@@ -68,7 +68,7 @@ One Pro key unlocks Pro in every Tidyleaf extension, including [Dual Subtitles f
 
 **Privacy, in plain words:** we run no server and collect nothing. Your settings stay in your browser profile, and saved words stay on your device. The extension reads only the subtitle list and playback position on Netflix, not your account, profiles or viewing history. It makes two kinds of requests beyond Netflix: when a title has no subtitles in your second language, the subtitle text goes to translate.googleapis.com to be translated; and if you enter a Pro key, the key goes to Polar, our payment provider, to check it. Full details in the [privacy policy](netflix-subtitles/privacy).
 
-**Tidyleaf Dual Subtitles for Netflix is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Dual Subtitles for Netflix is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Dual Subtitles for Netflix once it is approved. -->
 
 ## Caveats that apply to any Netflix dual-subtitle extension

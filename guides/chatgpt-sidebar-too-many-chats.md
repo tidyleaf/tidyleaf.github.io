@@ -81,7 +81,7 @@ Free:
 
 What it does not do: it does not archive or delete chats, alone or in bulk. Filing a chat in a folder leaves it in ChatGPT's own list, so archive it in ChatGPT if you want it out of the sidebar. Folders are saved in the browser where you made them, so they do not sync to other devices or the ChatGPT app, and uninstalling the extension removes them. See the [privacy policy](../chat-folders/privacy).
 
-Tidyleaf Folders is coming to the Chrome Web Store. Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io) and the [Tidyleaf Folders page](../chatgpt-claude-folders).
+Tidyleaf Folders is not on the Chrome Web Store, and as of 28 December 2026 no release is planned. See the [Tidyleaf Folders page](../chatgpt-claude-folders).
 
 ## A safe order, in one pass
 

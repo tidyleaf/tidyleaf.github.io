@@ -61,7 +61,7 @@ The free features stay free, and folders you made with Pro stay if you cancel.
 | Export a folder to Markdown | No | Yes |
 | Works on chatgpt.com and claude.ai | Yes | Yes |
 
-**Tidyleaf Folders for ChatGPT and Claude is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
+**Tidyleaf Folders for ChatGPT and Claude is not on the Chrome Web Store.** As of 28 December 2026 no release is planned.
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->
 
 ### Privacy, in plain words
@@ -108,7 +108,7 @@ No. Projects are ChatGPT's own grouping and have no subfolders. You can use Proj
 Not with Tidyleaf Folders. Deleting a folder only takes the chats out of it; the chats stay on ChatGPT or Claude. Folders also never change anything on the site itself.
 
 **Is there a ChatGPT folders extension for Firefox?**
-Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.mozilla.org). Tidyleaf Folders is coming to the Chrome Web Store first, and versions for Firefox and Microsoft Edge are planned. They will be linked here once they are listed.
+Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.mozilla.org). Tidyleaf Folders is not listed in any store, and as of 28 December 2026 no release is planned.
 
 *Tidyleaf is an independent maker of browser extensions. Not affiliated with, endorsed by or sponsored by OpenAI or Anthropic. ChatGPT and Claude are trademarks of their respective owners, named only to describe the sites the extension works on.*
 
@@ -172,7 +172,7 @@ Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.
         "name": "Is there a ChatGPT folders extension for Firefox?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.mozilla.org). Tidyleaf Folders is coming to the Chrome Web Store first, and versions for Firefox and Microsoft Edge are planned. They will be linked here once they are listed."
+          "text": "Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.mozilla.org). Tidyleaf Folders is not listed in any store, and as of 28 December 2026 no release is planned."
         }
       }
     ]

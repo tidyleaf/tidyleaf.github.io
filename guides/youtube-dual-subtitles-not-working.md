@@ -1,6 +1,6 @@
 ---
 title: YouTube Dual Subtitles not working? What changed, and what to use now
-description: If your dual-subtitle extension shows nothing on YouTube, YouTube changed how its player loads captions. How to check, what you can try, and a maintained replacement.
+description: If your dual-subtitle extension shows nothing on YouTube, YouTube changed how its player loads captions. How to check, what you can try, and a replacement.
 ---
 
 # YouTube Dual Subtitles not working? What changed, and what to use now

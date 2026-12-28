@@ -100,7 +100,7 @@ Yes, one chat at a time. Free Markdown export already imports into either app. T
 ChatGPT's own data export gives you every chat, but as one JSON file. Tidyleaf Pro exports every ChatGPT or Claude chat as its own Markdown file in a single zip.
 
 **Does it work in Firefox or Edge?**
-The [Chrome version is live](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip) and Edge can install it from the Chrome Web Store. A Firefox version is being prepared.
+The [Chrome version is live](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip) and Edge can install it from the Chrome Web Store. There is no Firefox listing.
 
 **Does the extension see my conversations?**
 It has to read a conversation to save it, but it does that inside your browser and sends your chats nowhere. See the [privacy policy](chat-exporter/privacy).
@@ -143,7 +143,7 @@ It has to read a conversation to save it, but it does that inside your browser a
         "name": "Does it work in Firefox or Edge?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Chrome version is live and Edge can install it from the Chrome Web Store. A Firefox version is being prepared."
+          "text": "The Chrome version is live and Edge can install it from the Chrome Web Store. There is no Firefox listing."
         }
       },
       {
