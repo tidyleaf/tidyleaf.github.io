@@ -63,7 +63,7 @@ For this routine, the free tier is enough:
 - Font size, top or bottom position, distance from the edge and hiding the top line are in the toolbar popup. Set English as the top line and Japanese as the second, and in pass 1 read the lower, Japanese line first. Hiding the top line then takes you from pass 1 to pass 2 without leaving the page.
 - No account and no API key. You need your own Netflix subscription.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month) adds SRT download of the subtitles, saving a clicked word with its sentence and the moment in the episode, and a saved-words page with CSV export for Anki. One Pro key works in every Tidyleaf extension. The free features stay free, with no trial timer.
+**Tidyleaf Pro** (not on sale at the moment) adds SRT download of the subtitles, saving a clicked word with its sentence and the moment in the episode, and a saved-words page with CSV export for Anki. One Pro key works in every Tidyleaf extension. The free features stay free, with no trial timer.
 
 It works only in Chrome on www.netflix.com, not in the Netflix apps. **Tidyleaf Dual Subtitles for Netflix is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io). Full details are on the [extension page](../netflix-dual-subtitles), and what it sends where is in the [privacy policy](../netflix-subtitles/privacy).
 
@@ -92,7 +92,7 @@ No. Netflix plays one subtitle track at a time in every app and in the browser. 
 Choose a different title. Netflix's subtitle languages depend on your location, profile language, the title and the device, so check the audio and subtitle options before you commit to a series. An English line can be machine-translated, but the Japanese line has to exist on Netflix for you to study from.
 
 **Is the Tidyleaf extension free?**
-Yes. Two lines and the language choices are free with no time limit. Pro costs $24 a year or $3.99 a month and adds SRT download and saved words.
+Yes. Two lines and the language choices are free with no time limit. Pro is not on sale at the moment and adds SRT download and saved words.
 
 ## Related guides
 
@@ -153,7 +153,7 @@ Yes. Two lines and the language choices are free with no time limit. Pro costs $
       "name": "Is the Tidyleaf extension free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Two lines and the language choices are free with no time limit. Pro costs $24 a year or $3.99 a month and adds SRT download and saved words."
+        "text": "Yes. Two lines and the language choices are free with no time limit. Pro is not on sale at the moment and adds SRT download and saved words."
       }
     }
   ]

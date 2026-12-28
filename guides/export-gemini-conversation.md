@@ -62,7 +62,7 @@ What it does on Gemini, free:
 
 How it reads Gemini: from the page itself. Gemini loads long chats in pieces, so **scroll to the top of the chat before exporting** to get every message. Nothing is uploaded: there is no server, account or tracking, and the file is written on your computer. See the [privacy policy](../chat-exporter/privacy).
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month) adds Obsidian export (Markdown with YAML properties) and Notion-ready export for the open Gemini chat. Bulk export of all chats works on ChatGPT and Claude but **not on Gemini**, because Gemini offers no stable way to list your chats; for your whole Gemini history, use Takeout (Option 3). [Get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf).
+**Tidyleaf Pro** (not on sale at the moment) adds Obsidian export (Markdown with YAML properties) and Notion-ready export for the open Gemini chat. Bulk export of all chats works on ChatGPT and Claude but **not on Gemini**, because Gemini offers no stable way to list your chats; for your whole Gemini history, use Takeout (Option 3).
 
 **[Add to Chrome, free](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip)** Tidyleaf AI Chat Exporter is on the Chrome Web Store.
 

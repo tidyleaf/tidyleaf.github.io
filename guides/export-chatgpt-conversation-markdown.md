@@ -43,7 +43,7 @@ What it does, free:
 
 On ChatGPT the extension asks the site for the conversation the same way ChatGPT's own page does, with your existing login, so you get the full active branch of the chat, not just what is on screen. Nothing is uploaded anywhere: there is no server, no account and no tracking. The only thing the extension ever sends elsewhere is a Pro license key, to our payment provider, to check it.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month) adds a bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian export (Markdown with YAML properties: title, provider, model when the site reports it, created date, URL, tags) and Notion-ready export. The free exports above stay free.
+**Tidyleaf Pro** (not on sale at the moment) adds a bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian export (Markdown with YAML properties: title, provider, model when the site reports it, created date, URL, tags) and Notion-ready export. The free exports above stay free.
 
 **[Add to Chrome, free](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip)** Tidyleaf AI Chat Exporter is on the Chrome Web Store.
 

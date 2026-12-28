@@ -74,7 +74,7 @@ Free, with no account:
 - Writes tables, lists, headings, quotes and links as Markdown, and keeps **LaTeX math as source** between `$` and `$$`.
 - Copies the whole chat as Markdown, or one message with **Copy MD**.
 
-It does not write .docx or Google Docs files itself; take its Markdown through step 2 or Pandoc. **Tidyleaf Pro** ($24 a year or $3.99 a month) adds bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian and Notion formats; the free exports stay free. Exports run in your browser and your chats are not sent to Tidyleaf or anyone else; the only outside request is a Pro key check with our payment provider, Polar. See the [privacy policy](../chat-exporter/privacy).
+It does not write .docx or Google Docs files itself; take its Markdown through step 2 or Pandoc. **Tidyleaf Pro** (not on sale at the moment) adds bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian and Notion formats; the free exports stay free. Exports run in your browser and your chats are not sent to Tidyleaf or anyone else; the only outside request is a Pro key check with our payment provider, Polar. See the [privacy policy](../chat-exporter/privacy).
 
 **[Add to Chrome, free](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip)** Tidyleaf AI Chat Exporter is on the Chrome Web Store.
 

@@ -67,7 +67,7 @@ What it does, free:
 
 Your folders and pins are saved in your browser only. The chat list comes from ChatGPT itself, with your existing login, the same way ChatGPT's own page asks for it. There is no server, no account and no tracking; the only thing ever sent elsewhere is a Pro license key, to our payment provider, to check it (see the [privacy policy](../chat-folders/privacy)). Because folders live in the browser, they do not sync to your other devices or the ChatGPT mobile app.
 
-**[Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds unlimited folders, **search inside messages** (find a chat by anything said in it, with the matching line shown; the index is built and kept on your device) and **export of a folder** to a zip of Markdown files. Gemini is not supported.
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds unlimited folders, **search inside messages** (find a chat by anything said in it, with the matching line shown; the index is built and kept on your device) and **export of a folder** to a zip of Markdown files. Gemini is not supported.
 
 **Tidyleaf Folders for ChatGPT and Claude is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->

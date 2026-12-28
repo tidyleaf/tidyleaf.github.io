@@ -49,7 +49,7 @@ One extension for **chatgpt.com, claude.ai and gemini.google.com**. It adds an E
 
 ### Tidyleaf Pro
 
-Tidyleaf Pro is **$24 a year or $3.99 a month**, and one key unlocks Pro in every Tidyleaf extension. [Get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf). The free exports above stay free.
+Tidyleaf Pro is not on sale at the moment. One key unlocks Pro in every Tidyleaf extension. The free exports above stay free.
 
 - **Bulk export:** all your chats in one zip of Markdown files, one file per conversation, on chatgpt.com and claude.ai. Large accounts take a few minutes, because the extension fetches chats one at a time and pauses between requests; keep the tab open until the zip downloads. Anything it could not fetch is listed in a text file inside the zip.
 - **Obsidian export:** Markdown with YAML properties at the top (title, provider, model when the site reports it, created date, URL, tags), ready to drop into a vault. Works for the open chat on all three sites, and for the bulk zip.
@@ -166,48 +166,12 @@ It has to read a conversation to save it, but it does that inside your browser a
     "url": "https://tidyleaf.github.io/ai-chat-exporter",
     "downloadUrl": "https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip",
     "installUrl": "https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (yearly)",
-        "price": "24",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$24 billed yearly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "24",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "ANN"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (monthly)",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$3.99 billed monthly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "MON"
-          }
-        }
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tidyleaf"

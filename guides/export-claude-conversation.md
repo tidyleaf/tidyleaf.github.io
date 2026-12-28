@@ -43,7 +43,7 @@ Free:
 - Labels every message User or Assistant, keeps code blocks with their language tag, and keeps LaTeX math as source between `$` and `$$`.
 - Copies the whole chat as Markdown, or one message with "Copy MD".
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension):
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension):
 
 - **Bulk export:** every Claude chat as its own Markdown file, in one zip. Large accounts take a few minutes, because the extension fetches chats one at a time and pauses between them; keep the tab open until the zip downloads. Anything it could not fetch is listed in a text file inside the zip.
 - **Obsidian export:** Markdown with YAML properties at the top (title, provider, model when the site reports it, created date, URL, tags), ready to drop into a vault.

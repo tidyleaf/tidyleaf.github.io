@@ -107,7 +107,7 @@ Tidyleaf AI Chat Exporter is one extension for chatgpt.com, claude.ai and gemini
 
 **Free:** export the open chat to Markdown, plain text, JSON or PDF. Every message is labelled User or Assistant, code blocks keep their language tag, tables, lists and links become Markdown, and LaTeX math is kept as source between `$` and `$$`. That plain Markdown file already works in a vault, and you can paste in your own front matter.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds:
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds:
 
 - **Obsidian export:** Markdown with YAML properties at the top (title, provider, model when the site reports it, created date, URL, exported date, and tags `ai-chat` plus the site name). It works for the open chat on all three sites and for the bulk zip.
 - **Bulk export:** every ChatGPT or Claude chat as its own Markdown file in a single zip, named like `2026-10-09 Title.md`, with characters such as `/ : # | [ ]` removed and duplicate names numbered. Large accounts take a few minutes because chats are fetched one at a time; keep the tab open until the zip downloads. Anything it could not fetch is listed in a text file in the zip. This replaces the script and the wait for the data-export email. It is a paid feature and does not work on Gemini.

@@ -90,7 +90,7 @@ Free:
 - The same folders work on chatgpt.com, so a Claude chat and a ChatGPT chat can sit in one folder.
 - Deleting a folder never deletes a chat.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds **search inside messages**: you click "Index your messages" once, the extension reads your chats from claude.ai with your own login and keeps a search index on your device, and then you can find a chat by anything said in it, with the matching line shown under each result. A large account takes a few minutes to index, because the extension reads chats one at a time and pauses between them. Pro also adds unlimited folders and export of a whole folder as a zip of Markdown files. [Get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf).
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds **search inside messages**: you click "Index your messages" once, the extension reads your chats from claude.ai with your own login and keeps a search index on your device, and then you can find a chat by anything said in it, with the matching line shown under each result. A large account takes a few minutes to index, because the extension reads chats one at a time and pauses between them. Pro also adds unlimited folders and export of a whole folder as a zip of Markdown files.
 
 Your folders, pins and the message index stay in your browser. There is no server, no account and no analytics; the only request to another site is the Pro license key check with Polar. Details are in the [privacy policy](../chat-folders/privacy). It works on chatgpt.com and claude.ai; Gemini is not supported.
 

@@ -14,7 +14,7 @@ Small, private browser extensions that do one job well. Nothing you do is sent t
 - **[Tidyleaf Form Filler](form-filler-extension)**: fill web forms from your saved profiles, with no daily limit. [Privacy policy](form-filler/privacy)
 - **Tidyleaf Auto Refresh**: reload any number of tabs on a timer, with an optional alert when a text appears on the page. [Privacy policy](auto-refresh/privacy)
 
-**Tidyleaf Pro** unlocks the Pro features in every Tidyleaf extension for $24 a year or $3.99 a month: [get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf). Manage your subscription and license key in the [customer portal](https://polar.sh/data-gleaner/portal).
+**Tidyleaf Pro** unlocks the Pro features in every Tidyleaf extension. It is not on sale at the moment. Manage your subscription and license key in the [customer portal](https://polar.sh/data-gleaner/portal).
 
 ## Free tool
 

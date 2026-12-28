@@ -77,7 +77,7 @@ Free:
 - The same folders on **claude.ai**, so a folder can hold chats from both sites.
 - Deleting a folder only takes the chats out of it; it never deletes a chat.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds unlimited folders, search inside messages with the index kept on your device, and export of a folder as Markdown files in a zip.
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds unlimited folders, search inside messages with the index kept on your device, and export of a folder as Markdown files in a zip.
 
 What it does not do: it does not archive or delete chats, alone or in bulk. Filing a chat in a folder leaves it in ChatGPT's own list, so archive it in ChatGPT if you want it out of the sidebar. Folders are saved in the browser where you made them, so they do not sync to other devices or the ChatGPT app, and uninstalling the extension removes them. See the [privacy policy](../chat-folders/privacy).
 

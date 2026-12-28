@@ -69,7 +69,7 @@ ChatGPT 的搜尋（側邊欄的放大鏡，或 Windows 按 Ctrl+K、Mac 按 Cmd
 
 資料夾和釘選只存在你的瀏覽器裡。對話清單是用你現有的登入，以 ChatGPT 自己頁面相同的方式向 ChatGPT 取得。沒有伺服器、不用帳號、沒有追蹤；唯一會送到別處的是 Pro 授權金鑰，送到我們的付款服務商 Polar 做驗證。也因為資料夾存在瀏覽器裡，不會同步到你的其他裝置或 ChatGPT 手機 App。
 
-**Tidyleaf Pro**（每年 US$24 或每月 US$3.99，一把金鑰適用所有 Tidyleaf 擴充功能）加上無限資料夾、**搜尋對話內容**（用對話裡說過的任何一句話找到它，並顯示符合的那一行；索引在你的裝置上建立和保存），以及**把整個資料夾匯出**成 Markdown 檔的 zip。不支援 Gemini。[取得 Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)
+**Tidyleaf Pro**（目前不販售，一把金鑰適用所有 Tidyleaf 擴充功能）加上無限資料夾、**搜尋對話內容**（用對話裡說過的任何一句話找到它，並顯示符合的那一行；索引在你的裝置上建立和保存），以及**把整個資料夾匯出**成 Markdown 檔的 zip。不支援 Gemini。
 
 **Tidyleaf Folders for ChatGPT and Claude 即將上架 Chrome 線上應用程式商店。** 上架之前，請見 [tidyleaf.github.io](https://tidyleaf.github.io)。
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->

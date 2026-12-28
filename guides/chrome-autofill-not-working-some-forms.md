@@ -73,7 +73,7 @@ What it does, free:
 
 It never saves or fills password fields, card numbers, card security codes or one-time codes, so keep those in your browser's password manager.
 
-**Tidyleaf Pro** costs $24 a year or $3.99 a month, with one key for every Tidyleaf extension. It adds unlimited profiles and site rules, JSON backup and restore, and CSV import.
+**Tidyleaf Pro** is not on sale at the moment. One key works in every Tidyleaf extension. It adds unlimited profiles and site rules, JSON backup and restore, and CSV import.
 
 Honest limits: it fills only what it can match, so a question unique to one form still needs you, and you should always read a form before you submit it. It runs on a page only when you click the button, use the popup or press the shortcut, so it does not fill anything in the background. And **the Chrome Web Store listing is pending review**, so until it is approved, check [the Tidyleaf site](https://tidyleaf.github.io) for where to get it. Permissions, privacy and setup are covered on the [Tidyleaf Form Filler page](../form-filler-extension).
 

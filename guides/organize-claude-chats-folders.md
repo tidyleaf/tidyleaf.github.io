@@ -67,7 +67,7 @@ What it does, free:
 
 Your folders and pins are saved in your browser only. They are not synced to other devices or to the Claude mobile app, and uninstalling the extension removes them. The chat list comes from claude.ai, using the login you already have and the same request Claude's own page makes. There is no server, no account and no tracking; the only thing the extension sends elsewhere is a Pro license key, to our payment provider Polar, to check it.
 
-**[Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds unlimited folders, **search inside messages** (find a chat by anything said in it; the index is built and kept on your device) and **export of a folder** to a zip of Markdown files. The free features stay free, and folders you made with Pro stay if you cancel.
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds unlimited folders, **search inside messages** (find a chat by anything said in it; the index is built and kept on your device) and **export of a folder** to a zip of Markdown files. The free features stay free, and folders you made with Pro stay if you cancel.
 
 **Tidyleaf Folders for ChatGPT and Claude is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Folders for ChatGPT and Claude once it is approved. -->

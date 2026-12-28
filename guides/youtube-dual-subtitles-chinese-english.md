@@ -31,7 +31,7 @@ Free, with no account and no API key to paste:
 
 Sensible defaults: Chinese-language videos are translated into English, and everything else into Traditional Chinese (or your pick). If your browser is set to Traditional Chinese, that is the starting choice.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month) adds SRT download of the subtitles (both lines, original only or translation only), click-a-word saving with the sentence and timestamp, and a saved-words page with CSV export for Anki. Everything in the free list stays free.
+**Tidyleaf Pro** (not on sale at the moment) adds SRT download of the subtitles (both lines, original only or translation only), click-a-word saving with the sentence and timestamp, and a saved-words page with CSV export for Anki. Everything in the free list stays free.
 
 **[Add to Chrome, free](https://chromewebstore.google.com/detail/jgjjfglbomhmpeniendnfknpjdpgfmgf)** Tidyleaf Dual Subtitles for YouTube is on the Chrome Web Store.
 

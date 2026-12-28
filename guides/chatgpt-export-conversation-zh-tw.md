@@ -49,7 +49,7 @@ ChatGPT 沒有「下載這段對話」的按鈕。想把對話紀錄匯出成檔
 
 在 ChatGPT 上，它用你已經登入的身分，像 ChatGPT 自己的網頁一樣向網站要這段對話，所以拿到的是整段對話目前的分支，而不只是畫面上看得到的部分。沒有伺服器、不需要帳號、不追蹤；對話不會上傳到任何地方。唯一會送出去的只有 Pro 授權金鑰，用來向我們的付款服務商 Polar 確認是否有效。
 
-**Tidyleaf Pro**（每年 24 美元或每月 3.99 美元，[購買 Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)）另外提供：一次把所有 ChatGPT 或 Claude 對話批次匯出成 zip（每段對話一個 Markdown 檔）、Obsidian 格式（開頭帶 YAML 屬性：標題、來源網站、網站有提供時的模型、建立日期、網址、標籤）和可直接匯入 Notion 的格式。上面列的免費功能一直免費。
+**Tidyleaf Pro**（目前不販售）另外提供：一次把所有 ChatGPT 或 Claude 對話批次匯出成 zip（每段對話一個 Markdown 檔）、Obsidian 格式（開頭帶 YAML 屬性：標題、來源網站、網站有提供時的模型、建立日期、網址、標籤）和可直接匯入 Notion 的格式。上面列的免費功能一直免費。
 
 **[加到 Chrome（免費）](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip)** Tidyleaf AI Chat Exporter 已在 Chrome 線上應用程式商店上架。
 

@@ -56,7 +56,7 @@ We built **Tidyleaf Dual Subtitles for Netflix 中英双字幕** for people lear
 - Font size, top or bottom position, distance from the edge, and hiding the top line, all in the toolbar popup.
 - No account and no API key to paste. You need your own Netflix subscription.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, [get Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)) adds:
+**Tidyleaf Pro** (not on sale at the moment) adds:
 
 - Download the subtitles as an SRT file: both lines, the top line only, or the second line only.
 - Click any word in the subtitles to save it with its sentence and the moment in the episode.
@@ -175,48 +175,12 @@ More: the same two-line setup for YouTube in [Tidyleaf Dual Subtitles for YouTub
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
     "url": "https://tidyleaf.github.io/netflix-dual-subtitles",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (yearly)",
-        "price": "24",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$24 billed yearly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "24",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "ANN"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (monthly)",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$3.99 billed monthly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "MON"
-          }
-        }
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tidyleaf"

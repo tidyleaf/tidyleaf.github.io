@@ -56,7 +56,7 @@ Language Reactor（舊名 Language Learning with Netflix）是最多人知道的
 - 字體大小、上方或下方、離邊緣的距離、隱藏上面那一行，都在工具列的小視窗裡設定。
 - 開著時會隱藏 Netflix 原本的單行字幕，在小視窗關掉就恢復。你需要自己的 Netflix 訂閱。
 
-**Tidyleaf Pro**（每年 24 美元或每月 3.99 美元，[購買 Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf)）另外提供：下載 SRT 字幕檔（兩行、只有上面或只有下面）、點字幕裡的單字就能連同句子和時間點收藏、生字頁面可刪除並匯出 CSV 給 Anki。上面列的免費功能永遠免費，沒有時間限制。詳細資訊見 [Tidyleaf Dual Subtitles for Netflix](../netflix-dual-subtitles)（英文）和[隱私權政策](../netflix-subtitles/privacy)（英文）。
+**Tidyleaf Pro**（目前不販售）另外提供：下載 SRT 字幕檔（兩行、只有上面或只有下面）、點字幕裡的單字就能連同句子和時間點收藏、生字頁面可刪除並匯出 CSV 給 Anki。上面列的免費功能永遠免費，沒有時間限制。詳細資訊見 [Tidyleaf Dual Subtitles for Netflix](../netflix-dual-subtitles)（英文）和[隱私權政策](../netflix-subtitles/privacy)（英文）。
 
 **Tidyleaf Dual Subtitles for Netflix 即將上架 Chrome 線上應用程式商店。** 上架前請先看 [tidyleaf.github.io](https://tidyleaf.github.io)。
 <!-- TODO(store-link): 審核通過後，把上一行換成 Tidyleaf Dual Subtitles for Netflix 的 Chrome Web Store 連結。 -->

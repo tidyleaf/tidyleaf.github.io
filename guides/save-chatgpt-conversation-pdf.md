@@ -66,7 +66,7 @@ What its PDF export does, free:
 
 It also exports to Markdown, text and JSON, and works on claude.ai and gemini.google.com too. Nothing is uploaded: there is no server and no account, and the file is made in your browser. It is a desktop extension; it does not run in the ChatGPT phone app.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month) adds bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian and Notion export. PDF export stays free.
+**Tidyleaf Pro** (not on sale at the moment) adds bulk export of all your ChatGPT or Claude chats as a zip of Markdown files, plus Obsidian and Notion export. PDF export stays free.
 
 **[Add to Chrome, free](https://chromewebstore.google.com/detail/belnajbhkcmnjjmmaibpahakpgpcpkip)** Tidyleaf AI Chat Exporter is on the Chrome Web Store.
 

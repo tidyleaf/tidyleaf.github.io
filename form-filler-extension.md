@@ -41,13 +41,13 @@ It never saves and never fills password fields, card numbers, card security code
 
 ### Tidyleaf Pro
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds:
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds:
 
 - Unlimited profiles and site rules.
 - JSON backup and restore of all profiles and rules, and CSV import to bring profiles over from another form filler (one row per profile with field names as columns, or rows of Profile, Field, Value).
 {% raw %}- Smart values: a date relative to today (`{{date:+7d}}`), a random pick from a list (`{{random:red|green|blue}}`) or a random number (`{{randint:1-100}}`). In the free version these are skipped, never typed literally.{% endraw %}
 
-[Get Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf), then paste the license key in the extension's Options.
+If you have a license key, paste it in the extension's Options.
 
 **Tidyleaf Form Filler is coming to the Chrome Web Store.** Until it is listed, see [tidyleaf.github.io](https://tidyleaf.github.io).
 <!-- TODO(store-link): replace the line above with the Chrome Web Store URL for Tidyleaf Form Filler once it is approved. -->
@@ -156,48 +156,12 @@ Other Tidyleaf extensions: [AI Chat Exporter](ai-chat-exporter) for saving ChatG
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
     "url": "https://tidyleaf.github.io/form-filler-extension",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (yearly)",
-        "price": "24",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$24 billed yearly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "24",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "ANN"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (monthly)",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$3.99 billed monthly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "MON"
-          }
-        }
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tidyleaf"

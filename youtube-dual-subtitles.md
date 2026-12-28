@@ -43,13 +43,13 @@ Default languages: Chinese-language videos are translated into English, and ever
 
 ### Tidyleaf Pro
 
-**Tidyleaf Pro** costs $24 a year or $3.99 a month and adds:
+**Tidyleaf Pro** is not on sale at the moment and adds:
 
 - **SRT download** of the subtitles: both lines, the original only, or the translation only.
 - **Click a word to save it** with its sentence and the video timestamp.
 - **A saved-words page** with delete and CSV export for Anki.
 
-One license key unlocks Pro in every Tidyleaf extension. [Get Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf). Everything in the free list stays free.
+One license key unlocks Pro in every Tidyleaf extension. Everything in the free list stays free.
 
 ### Where it works
 
@@ -161,48 +161,12 @@ Yes. That is the case this extension was built for; see the step-by-step [guide 
     "url": "https://tidyleaf.github.io/youtube-dual-subtitles",
     "downloadUrl": "https://chromewebstore.google.com/detail/jgjjfglbomhmpeniendnfknpjdpgfmgf",
     "installUrl": "https://chromewebstore.google.com/detail/jgjjfglbomhmpeniendnfknpjdpgfmgf",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (yearly)",
-        "price": "24",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$24 billed yearly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "24",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "ANN"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (monthly)",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$3.99 billed monthly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "MON"
-          }
-        }
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tidyleaf"

@@ -46,7 +46,7 @@ Before you pick one, check:
 
 **Tidyleaf Form Filler** is the form filler we built. Disclosure: Tidyleaf is us, and this is our product.
 
-- **Profiles:** the free version has 1 profile and 3 site rules. [Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf) ($24 a year or $3.99 a month) gives unlimited profiles and site rules. You switch the active profile from a drop-down in the toolbar popup.
+- **Profiles:** the free version has 1 profile and 3 site rules. Tidyleaf Pro (not on sale at the moment) gives unlimited profiles and site rules. You switch the active profile from a drop-down in the toolbar popup.
 - **Filling:** one click on **Fill this page**, or Alt+Shift+F, fills the page from the selected profile, with no daily limit. It recognises name, email, phone, address, city, state, postal code, country, company, job title, website, birthday and username, and matches custom fields you add by their label. It handles text boxes, text areas, drop-downs, radio buttons, checkboxes and date fields, React-style forms and same-site iframes.
 - **Site rules:** fill a form by hand once and press **Save this form**; on that site the saved values win over the profile.
 {% raw %}- **Pro extras:** JSON backup and restore, CSV import (one row per profile with field names as columns, or rows of Profile, Field, Value), and smart values such as `{{date:+7d}}`, `{{random:red|green|blue}}` and `{{randint:1-100}}`.{% endraw %}

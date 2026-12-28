@@ -44,13 +44,13 @@ What it does, free:
 - **Instant search across all your chat titles**, in any language, including Chinese, Japanese and Korean.
 - Deleting a folder never deletes a chat. It only takes the chats out of the folder.
 
-**Tidyleaf Pro** ($24 a year or $3.99 a month, one key for every Tidyleaf extension) adds:
+**Tidyleaf Pro** (not on sale at the moment, one key for every Tidyleaf extension) adds:
 
 - **Search inside messages:** find a chat by anything said in it, not just its title, with the matching line shown under each result. You click "Index your messages" once, and the extension builds the search index inside the extension on your device. After that it reads only new or changed chats.
 - **Unlimited folders.**
 - **Folder export:** every chat in a folder saved as a Markdown file, in one zip, in the same format as [Tidyleaf AI Chat Exporter](ai-chat-exporter).
 
-The free features stay free, and folders you made with Pro stay if you cancel. [Get Tidyleaf Pro](https://buy.polar.sh/polar_cl_pRlV10W256IBneP7Bu1WVfpK5ArTh7jMw2a863HOnbf).
+The free features stay free, and folders you made with Pro stay if you cancel.
 
 | | Free | Pro |
 |---|---|---|
@@ -185,48 +185,12 @@ Some folder extensions have Firefox versions, listed on Firefox Add-ons (addons.
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
     "url": "https://tidyleaf.github.io/chatgpt-claude-folders",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (yearly)",
-        "price": "24",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$24 billed yearly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "24",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "ANN"
-          }
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Tidyleaf Pro (monthly)",
-        "price": "3.99",
-        "priceCurrency": "USD",
-        "description": "Tidyleaf Pro subscription, US$3.99 billed monthly; one key unlocks Pro in every Tidyleaf extension",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitCode": "MON"
-          }
-        }
-      }
-    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Tidyleaf"
